@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/logo-mark.svg" />
     <title>Conference ticket generator</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,84 +11,11 @@
       href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@200..900&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/tailwindcss">
-      @theme {
-        --color-neutral-900: #0d082d;
-        --color-neutral-700: #4b4869;
-        --color-neutral-500: #8784a5;
-        --color-neutral-300: #d1d0d5;
-        --color-neutral-0: #fff;
-        --color-orange-700: #e1604f;
-        --color-orange-500: #f57463;
-        --font-sans: "Inconsolata", monospace;
-        --shadow-btn: inset 0 4px 0 #f57463;
-        --shadow-upload: 0 2px 4px -2px #040128;
-      }
-
-      @utility gradient-01 {
-        @apply bg-gradient-to-r from-[#f37362] to-neutral-0;
-      }
-
-      @utility preset-1 {
-        @apply font-extrabold text-6xl leading-[110%] tracking-[-1px];
-      }
-
-      @utility preset-1-m {
-        @apply font-extrabold text-3xl leading-[110%] tracking-[-1px];
-      }
-
-      @utility preset-2 {
-        @apply font-bold text-[2.5rem] leading-[110%] tracking-[-1px];
-      }
-
-      @utility preset-2-m {
-        @apply font-bold text-2xl leading-[110%] tracking-[-1px];
-      }
-
-      @utility preset-3 {
-        @apply font-bold text-3xl leading-[110%] tracking-[-1px];
-      }
-
-      @utility preset-3-m {
-        @apply font-bold text-[1.375rem] leading-[110%] tracking-[-1px];
-      }
-
-      @utility preset-4 {
-        @apply font-medium text-2xl leading-[120%] tracking-[-0.5px];
-      }
-
-      @utility preset-4-m {
-        @apply font-medium text-xl leading-[120%] tracking-[-0.5px];
-      }
-
-      @utility preset-5-extra {
-        @apply font-extrabold text-xl leading-[110%] tracking-[-0.3px];
-      }
-
-      @utility preset-5 {
-        @apply font-medium text-xl leading-[110%] tracking-[-0.5px];
-      }
-
-      @utility preset-6 {
-        @apply font-medium text-lg leading-[120%] tracking-[0px];
-      }
-
-      @utility preset-6-m {
-        @apply font-medium text-sm leading-[120%] tracking-[0px];
-      }
-
-      @utility preset-7 {
-        @apply font-medium text-xs leading-[120%] tracking-[-0.2px];
-      }
-
-      @utility button-primary {
-        @apply px-6 py-4 bg-orange-500 rounded-xl text-neutral-900 hover:shadow-btn focus:ring focus:ring-offset-2 focus:ring-neutral-0 preset-5 text-neutral-900 cursor-pointer;
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
   </head>
   <body
-    class="pt-8 md:pt-10 pb-28.5 xl:pb-33.5 bg-[url('assets/images/background-mobile.png')]"
+    class="min-h-screen pt-8 md:pt-10 pb-28.5 xl:pb-33.5 bg-[url('assets/images/background-mobile.png')] md:bg-[url('assets/images/background-tablet.png')] xl:bg-[url('assets/images/background-desktop.png')] bg-cover bg-no-repeat"
   >
     <section
       class="w-[91.46%] mx-auto flex flex-col items-center xl:w-[61.87%]"
@@ -115,7 +43,7 @@
         </svg>
       </button>
 
-      <div class="hidden">
+      <div>
         <div class="flex flex-col gap-5 text-center mb-10 md:mb-11.25">
           <h1 class="preset-1-m md:preset-1 text-neutral-0">
             Your Journey to Coding Conf 2025 Starts Here!
@@ -130,31 +58,77 @@
           class="mx-auto text-left w-full grid grid-col-1 gap-y-6 md:w-[74%] xl:w-[51.64%]"
         >
           <!-- Upload file -->
-          <div class="grid grid-col-1 gap-y-3">
-            <p class="preset-5 text-neutral-0">Upload Avatar</p>
-            <label
-              for="avatar"
-              class="cursor-pointer bg-neutral-0/8 flex flex-col gap-4 items-center py-5 px-4 rounded-lg border border-neutral-500 border-dashed"
+          <div class="group grid grid-col-1 gap-y-3">
+            <label class="preset-5 text-neutral-0 cursor-pointer"
+              >Upload Avatar</label
             >
-              <img
-                class="border border-neutral-700 rounded-lg bg-neutral-0/10 py-3 px-3 shadow-upload"
-                src="assets/images/icon-upload.svg"
-                alt="upload icon"
+            <div class="relative upload-div">
+              <div class="upload-file">
+                <img src="assets/images/icon-upload.svg" alt="upload icon" />
+              </div>
+
+              <div class="upload-info">
+                <p class="preset-6 text-neutral-300">
+                  Drag and drop or click to upload
+                </p>
+                <div class="upload-btns hidden">
+                  <button
+                    type="button"
+                    class="btn-upload btn-upload-remove underline underline-offset-3"
+                  >
+                    Remove image
+                  </button>
+                  <button type="button" class="btn-upload btn-upload-change">
+                    Change image
+                  </button>
+                </div>
+              </div>
+
+              <input
+                type="file"
+                name="upload-input"
+                id="upload-input"
+                class="upload-input -z-10"
               />
-              <p class="preset-6 text-neutral-300">
-                Drag and drop or click to upload
-              </p>
-              <input type="file" name="avatar" id="avatar" class="hidden" />
-            </label>
-            <div class="info-div flex items-center gap-2">
-              <img src="assets/images/icon-info.svg" alt="info icon" />
-              <p class="info preset-7 text-neutral-300">
-                Upload your photo (JPG or PNG, max size: 500KB).
-              </p>
             </div>
+
+            <p class="info-div flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  class="group-[.error]:stroke-orange-500"
+                  stroke="#D1D0D5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"
+                />
+                <path
+                  class="group-[.error]:fill-orange-500"
+                  fill="#D1D0D5"
+                  d="M8.004 10.462V7.596ZM8 5.57v-.042Z"
+                />
+                <path
+                  class="group-[.error]:stroke-orange-500"
+                  stroke="#D1D0D5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.004 10.462V7.596M8 5.569v-.042"
+                />
+              </svg>
+              <span
+                class="info preset-7 text-neutral-300 group-[.error]:text-orange-500"
+                >Upload your photo (JPG or PNG, max size: 500KB).</span
+              >
+            </p>
           </div>
+
           <!-- Full name -->
-          <div class="grid grid-col-1 gap-y-3">
+          <div class="group grid grid-col-1 gap-y-3">
             <label for="full-name" class="preset-5 text-neutral-0"
               >Full Name</label
             >
@@ -163,15 +137,44 @@
               pattern="\b[a-zA-Z]+\s[a-zA-Z]+\b"
               name="full-name"
               id="full-name"
-              class="preset-6 text-neutral-300 p-4 w-full bg-neutral-0/8 border border-neutral-500 rounded-lg"
+              class="input-style group-[.error]:border-orange-500"
+              placeholder="John Smith"
             />
-            <div class="info-div hidden flex items-center gap-2">
-              <img src="assets/images/icon-info.svg" alt="info icon" />
-              <p class="info preset-7 text-neutral-300"></p>
-            </div>
+            <p class="info-div hidden group-[.error]:flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  class="group-[.error]:stroke-orange-500"
+                  stroke="#D1D0D5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"
+                />
+                <path
+                  class="group-[.error]:fill-orange-500"
+                  fill="#D1D0D5"
+                  d="M8.004 10.462V7.596ZM8 5.57v-.042Z"
+                />
+                <path
+                  class="group-[.error]:stroke-orange-500"
+                  stroke="#D1D0D5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.004 10.462V7.596M8 5.569v-.042"
+                />
+              </svg>
+              <span class="info preset-7 text-orange-500"
+                >Please enter a valid email address.</span
+              >
+            </p>
           </div>
           <!-- Email address -->
-          <div class="grid grid-col-1 gap-y-3">
+          <div class="group grid grid-col-1 gap-y-3">
             <label for="email" class="preset-5 text-neutral-0"
               >Email Address</label
             >
@@ -179,16 +182,46 @@
               type="email"
               name="email"
               id="email"
-              class="preset-6 text-neutral-300 p-4 w-full bg-neutral-0/8 border border-neutral-500 rounded-lg placeholder:text-neutral-300"
+              pattern="^[a-zA-Z0-9._%\+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$"
+              class="input-style group-[.error]:border-orange-500"
               placeholder="example@email.com"
             />
-            <div class="info-div hidden flex items-center gap-2">
-              <img src="assets/images/icon-info.svg" alt="info icon" />
-              <p class="info preset-7 text-neutral-300"></p>
-            </div>
+            <p class="info-div hidden group-[.error]:flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  class="group-[.error]:stroke-orange-500"
+                  stroke="#D1D0D5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"
+                />
+                <path
+                  class="group-[.error]:fill-orange-500"
+                  fill="#D1D0D5"
+                  d="M8.004 10.462V7.596ZM8 5.57v-.042Z"
+                />
+                <path
+                  class="group-[.error]:stroke-orange-500"
+                  stroke="#D1D0D5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.004 10.462V7.596M8 5.569v-.042"
+                />
+              </svg>
+              <span class="info preset-7 text-orange-500"
+                >Please enter a valid email address.</span
+              >
+            </p>
           </div>
+
           <!-- github user -->
-          <div class="grid grid-col-1 gap-y-3">
+          <div class="group grid grid-col-1 gap-y-3">
             <label for="github" class="preset-5 text-neutral-0"
               >GitHub Username</label
             >
@@ -196,13 +229,41 @@
               type="text"
               name="github"
               id="github"
-              class="preset-6 text-neutral-300 p-4 w-full bg-neutral-0/8 border border-neutral-500 rounded-lg placeholder:text-neutral-300"
+              class="input-style group-[.error]:border-orange-500"
               placeholder="@yourusername"
             />
-            <div class="info-div hidden flex items-center gap-2">
-              <img src="assets/images/icon-info.svg" alt="info icon" />
-              <p class="info preset-7 text-neutral-300"></p>
-            </div>
+            <p class="info-div hidden group-[.error]:flex items-center gap-2">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                fill="none"
+                viewBox="0 0 16 16"
+              >
+                <path
+                  class="group-[.error]:stroke-orange-500"
+                  stroke="#D1D0D5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M2 8a6 6 0 1 0 12 0A6 6 0 0 0 2 8Z"
+                />
+                <path
+                  class="group-[.error]:fill-orange-500"
+                  fill="#D1D0D5"
+                  d="M8.004 10.462V7.596ZM8 5.57v-.042Z"
+                />
+                <path
+                  class="group-[.error]:stroke-orange-500"
+                  stroke="#D1D0D5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M8.004 10.462V7.596M8 5.569v-.042"
+                />
+              </svg>
+              <span class="info preset-7 text-orange-500"
+                >Please enter a valid email address.</span
+              >
+            </p>
           </div>
 
           <!-- submit button -->
@@ -212,16 +273,66 @@
         </form>
       </div>
 
-      <div>
+      <!-- TICKET DIV -->
+      <div class="hidden flex flex-col gap-18 md:gap-20 xl:gap-28">
         <div>
-          <h2 class="preset-1-m text-neutral-0 text-center">
+          <h2
+            class="preset-1-m md:preset-1 text-neutral-0 text-center mb-5 md:mb-8"
+          >
             Congrats,
             <span
-              class="user-full-name text-transparent bg-gradient-to-r from-[#f37362] to-neutral-0"
+              class="user-full-name text-transparent bg-clip-text bg-linear-to-r from-[#f37362] to-neutral-0"
               >Jonatan Kristof!</span
             >
             Your ticket is ready.
           </h2>
+
+          <p
+            class="mx-auto preset-4-m md:preset-4 text-neutral-300 text-center max-w-128.5"
+          >
+            We've emailed your ticket to
+            <span class="user-email text-orange-500">jonatan@email.com</span>
+            and will send updates in the run up to the event.
+          </p>
+        </div>
+
+        <div
+          class="mx-auto w-full max-w-150 flex flex-col gap-8 md:gap-18.5 bg-[url('assets/images/pattern-ticket.svg')] bg-no-repeat bg-contain p-4 md:p-6"
+        >
+          <div class="flex gap-5 items-start">
+            <img
+              class="w-7.25 md:w-10"
+              src="assets/images/logo-mark.svg"
+              alt="logo of the coding conf"
+            />
+            <div>
+              <p class="preset-2-m md:preset-2 text-neutral-0 mb-2 md:mb-3">
+                Coding Conf
+              </p>
+              <p class="preset-6-m md:preset-6 text-neutral-300">
+                Jan 31, 2026 / Austin, TX
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <img
+              class="size-11.25 md:size-20 rounded-md"
+              src="assets/images/image-avatar.jpg"
+              alt="user-avatar"
+            />
+            <div>
+              <p
+                class="ticket-full-name preset-5 md:preset-3 text-neutral-0 mb-2 md:mb-3"
+              >
+                Jonatan Kristof
+              </p>
+              <p class="flex items-center md:preset-5 text-neutral-300 gap-1.5">
+                <img src="assets/images/icon-github.svg" alt="github icon" />
+                <span class="ticket-github">@jonatankristof0101</span>
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
