@@ -14,6 +14,7 @@ const ticketFullName = document.querySelector(".ticket-full-name");
 const ticketGitHub = document.querySelector(".ticket-github");
 const ticketUserAvatar = document.querySelector(".user-avatar");
 
+// Initialization of the page
 function initialization() {
   formEl.reset();
   dataDiv.classList.remove("hidden");
@@ -28,10 +29,12 @@ function initialization() {
   uploadDiv.addEventListener("click", focusAndClick);
 }
 
+// Logo pressing to reset all
 logoBtn.addEventListener("click", () => {
   initialization();
 });
 
+// Form submitting?
 formEl.addEventListener("submit", (e) => {
   const checkResult = [];
   const formData = new FormData(formEl);
@@ -50,6 +53,7 @@ formEl.addEventListener("submit", (e) => {
   }
 });
 
+// Insert info from the form to the ticket div
 function ticketInserting(data) {
   dataDiv.classList.add("hidden");
   ticketDiv.classList.remove("hidden");
@@ -64,6 +68,7 @@ function ticketInserting(data) {
   formEl.reset();
 }
 
+// Check inputs All
 function checkInputs(key, value) {
   if (key !== "upload-input") {
     let endOfAnswer;
@@ -95,6 +100,7 @@ function checkInputs(key, value) {
   }
 }
 
+// Check specific upload input
 function checkUpload(file) {
   const imgURL = URL.createObjectURL(file);
   const parentEl = uploadAvatarInput.parentElement.parentElement;
@@ -128,13 +134,22 @@ function checkUpload(file) {
   return isOk;
 }
 
-uploadDiv.addEventListener("click", focusAndClick);
+// Listener click on the whole div for uploading
+uploadDiv.addEventListener("click", (e) => {
+  focusAndClick(e);
+});
 
-function focusAndClick() {
+// Focus and click the upload input
+function focusAndClick(e) {
+  const pressedInput =
+    e.target.classList.contains("upload-input") ||
+    e.target.classList.contains("btn-upload-remove");
   uploadAvatarInput.focus();
+  if (pressedInput) return;
   uploadAvatarInput.click();
 }
 
+// Listener for changes in the file intput and request of checking input
 uploadAvatarInput.addEventListener("change", (e) => {
   const file = e.target.files[0];
 
@@ -143,6 +158,7 @@ uploadAvatarInput.addEventListener("change", (e) => {
   }
 });
 
+// Update of the img and showing btn on the main div when uploaded
 function updateUploadAvatar(parentEl, textInfo, imgURL, answer) {
   uploadDiv.removeEventListener("click", focusAndClick);
   avatarImg.querySelector("img").classList.add("hidden");
@@ -155,8 +171,9 @@ function updateUploadAvatar(parentEl, textInfo, imgURL, answer) {
   textInfo.textContent = answer;
 }
 
+// Reset upload div on the main div to the itial state
 function resetUploadAvatar(parentEl, textInfo, answer) {
-  parentEl.classList.remove("error");
+  parentEl.classList.add("error");
   avatarActionDiv.querySelector("p").classList.remove("hidden");
   avatarActionDiv.querySelector(".upload-btns").classList.add("hidden");
 
@@ -168,10 +185,12 @@ function resetUploadAvatar(parentEl, textInfo, answer) {
   uploadDiv.addEventListener("click", focusAndClick);
 }
 
+// Reset value of the input file
 function resetValueAvatar() {
   uploadAvatarInput.value = "";
 }
 
+// Listener of the btns click when btns are showing
 avatarUploadBtns.addEventListener("click", (e) => {
   let listOfClass = e.target.classList;
 

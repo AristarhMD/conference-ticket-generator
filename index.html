@@ -16,7 +16,7 @@
     <script src="script.js" defer></script>
   </head>
   <body
-    class="min-h-screen pt-8 md:pt-10 pb-28.5 xl:pb-33.5 bg-[url('assets/images/background-mobile.png')] md:bg-[url('assets/images/background-tablet.png')] xl:bg-[url('assets/images/background-desktop.png')] bg-cover bg-no-repeat"
+    class="relative min-h-screen pt-8 md:pt-10 pb-28.5 xl:pb-33.5 bg-[url('assets/images/background-mobile.png')] md:bg-[url('assets/images/background-tablet.png')] xl:bg-[url('assets/images/background-desktop.png')] bg-cover bg-no-repeat before:body-before-el after:boody-after-el"
   >
     <section
       class="w-[91.46%] mx-auto flex flex-col items-center xl:w-[61.87%]"
@@ -277,7 +277,7 @@
 
       <!-- TICKET DIV -->
       <div
-        class="ticket hidden flex flex-col items-center justify-center gap-18 md:gap-20 xl:gap-28"
+        class="ticket hidden flex flex-col items-center justify-center gap-18 md:gap-20 xl:gap-28 pb-20"
       >
         <div>
           <h2
@@ -301,7 +301,7 @@
         </div>
 
         <div
-          class="w-full md:max-w-150 flex flex-col gap-8 md:gap-18.5 bg-[url('assets/images/pattern-ticket.svg')] bg-no-repeat bg-contain p-4 md:p-6"
+          class="relative w-full max-w-85.75 md:max-w-150 flex flex-col gap-8 md:gap-18.5 bg-[url('assets/images/pattern-ticket.svg')] bg-no-repeat bg-contain p-4 md:p-6 backdrop-blur-2xl"
         >
           <div class="flex gap-5 items-start">
             <img
@@ -323,7 +323,7 @@
             <div class="user-avatar-div size-11.25 md:size-20 rounded-md">
               <img
                 class="user-avatar size-11.25 md:size-20 rounded-md"
-                src="assets/images/image-avatar.jpg"
+                src=""
                 alt="user-avatar"
               />
             </div>
@@ -338,9 +338,25 @@
                 <span class="ticket-github">@jonatankristof0101</span>
               </p>
             </div>
+
+            <div
+              class="absolute bottom-1/2 left-[83%] translate-y-1/2 rotate-90"
+            >
+              <p class="preset-3-m font-medium md:preset-3 text-neutral-500">
+                #01609
+              </p>
+            </div>
           </div>
         </div>
       </div>
     </section>
+
+    <div
+      class="absolute -z-10 w-full h-[77%] xl:h-full top-0 right-0 bg-[url('assets/images/pattern-lines.svg')] bg-no-repeat bg-center bg-cover"
+    ></div>
+
+    <div
+      class="absolute -z-10 top-[-3%] left-[-6%] md:top-[-8%] md:left-[-3%] xl:top-1/2 xl:translate-y-[-10%] xl:left-[65%] size-27 md:size-54 bg-[url('assets/images/pattern-circle.svg')] bg-cover bg-no-repeat"
+    ></div>
   </body>
 </html>
